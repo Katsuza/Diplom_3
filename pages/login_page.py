@@ -1,25 +1,22 @@
 import allure
 from selenium.webdriver.common.by import By
 from pages.base_page import BasePage
+from locators.login_page_locators import LoginPageLocators as Locators
 
 
 class LoginPage(BasePage):
 
-    EMAIL_INPUT = (By.XPATH, "//input[@name='name']")
-    PASSWORD_INPUT = (By.XPATH, "//input[@name='Пароль']")
-    LOGIN_BUTTON = (By.XPATH, "//button[contains(text(),'Войти')]")
-
     @allure.step("Ввести email")
     def enter_email(self, email):
-        self.type_text(self.EMAIL_INPUT, email)
+        self.type_text(Locators.EMAIL_INPUT, email)
 
     @allure.step("Ввести пароль")
     def enter_password(self, password):
-        self.type_text(self.PASSWORD_INPUT, password)
+        self.type_text(Locators.PASSWORD_INPUT, password)
 
     @allure.step("Нажать кнопку «Войти»")
     def click_login(self):
-        self.click(self.LOGIN_BUTTON)
+        self.click(Locators.LOGIN_BUTTON)
 
     @allure.step("Авторизоваться пользователем")
     def login(self, email, password):

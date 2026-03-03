@@ -14,8 +14,7 @@ class TestNavigation:
 
         constructor.go_to_feed()
 
-        feed = FeedPage(driver)
-        assert "feed" in feed.get_current_url()
+        assert "feed" in constructor.get_current_url()
 
     @allure.title("Переход по клику на Конструктор")
     def test_go_to_constructor(self, driver):

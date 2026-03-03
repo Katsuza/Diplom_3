@@ -14,7 +14,6 @@ def driver(request):
     if request.param == "chrome":
         options = Options()
 
-        options.binary_location = r"E:\Chrome_146\chrome.exe"
         options.add_argument("--disable-sync")
         options.add_argument("--disable-background-networking")
         options.add_argument("--disable-features=PasswordLeakDetection")

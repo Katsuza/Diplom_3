@@ -13,9 +13,22 @@ class BasePage:
     def open(self, url):
         self.driver.get(url)
 
+    @allure.step("Обновить страницу")
+    def refresh(self):
+        self.driver.refresh()
+
+    @allure.step("Получить текущий URL")
+    def get_current_url(self):
+        return self.driver.current_url
+
     @allure.step("Клик по элементу")
     def click(self, locator):
         self.wait.until(EC.element_to_be_clickable(locator)).click()
+
+    @allure.step("JS клик")
+    def js_click(self, locator):
+        element = self.wait.until(EC.element_to_be_clickable(locator))
+        self.driver.execute_script("arguments[0].click();", element)
 
     @allure.step("Ввод текста")
     def type_text(self, locator, text):
@@ -27,13 +40,25 @@ class BasePage:
     def get_text(self, locator):
         return self.wait.until(EC.visibility_of_element_located(locator)).text
 
-    @allure.step("Проверить видимость элемента")
-    def is_visible(self, locator):
-        return self.wait.until(EC.visibility_of_element_located(locator))
-    
     @allure.step("Дождаться видимости элемента")
     def wait_for_visibility(self, locator):
         return self.wait.until(EC.visibility_of_element_located(locator))
+
+    @allure.step("Дождаться исчезновения элемента")
+    def wait_for_invisibility(self, locator):
+        return self.wait.until(EC.invisibility_of_element_located(locator))
+
+    @allure.step("Дождаться условия")
+    def wait_until(self, condition):
+        return self.wait.until(condition)
+
+    @allure.step("Дождаться изменения текста (не равно {forbidden_value})")
+    def wait_for_text_not_equal(self, locator, forbidden_value):
+        def condition(driver):
+            text = driver.find_element(*locator).text.strip()
+            return text and text != forbidden_value
+
+        return self.wait.until(condition)
 
     @allure.step("Перетащить элемент")
     def drag_and_drop(self, source_locator, target_locator):
@@ -66,18 +91,3 @@ class BasePage:
             }
             simulateHTML5DragAndDrop(arguments[0], arguments[1]);
         """, source, target)
-
-
-    @allure.step("Обновить страницу")
-    def refresh(self):
-        self.driver.refresh()
-    
-    @allure.step("Получить текущий URL")
-    def get_current_url(self):
-        return self.driver.current_url
-
-    @allure.step("Дождаться появления текста")
-    def wait_for_text_not_empty(self, locator):
-        return self.wait.until(
-            lambda driver: driver.find_element(*locator).text.strip() != ""
-        )
